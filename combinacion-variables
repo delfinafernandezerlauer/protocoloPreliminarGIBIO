@@ -1,0 +1,77 @@
+---
+config:
+  theme: default
+---
+flowchart LR
+  subgraph CV[Riesgo Cardiovascular]
+    A1[Antecedentes fam. infarto/ACV]
+    A2[LDL elevado]
+    A3[Hipertensión arterial]
+    A1 --> RCV[Alto riesgo cardiovascular]
+    A2 --> RCV
+    A3 --> RCV
+    B1[IMC > 30]
+    B2[HDL bajo]
+    B3[Glucemia alterada]
+    B1 --> SM_CV[Síndrome metabólico con riesgo CV]
+    B2 --> SM_CV
+    B3 --> SM_CV
+    C1[Arritmias en ECG]
+    C2[Hipertensión arterial]
+    C1 --> EVENTOS[Riesgo de eventos cardíacos]
+    C2 --> EVENTOS
+  end
+  subgraph MET[Riesgo Metabólico]
+    D1[Glucemia ayunas ≥ 126]
+    D2[HbA1c > 6.5%]
+    D1 --> DM[Diabetes]
+    D2 --> DM
+    E1[IMC > 30]
+    E2[Glucemia > 100]
+    E3[Cintura elevada]
+    E1 --> RI[Resistencia insulínica]
+    E2 --> RI
+    E3 --> RI
+    F1[Glucemia alterada]
+    F2[Antecedentes fam. de diabetes]
+    F1 --> RDM[Riesgo aumentado de diabetes]
+    F2 --> RDM
+  end
+  subgraph REN[Riesgo Renal]
+    G1[HTA crónica]
+    G2[Microalbuminuria > 30 mg/24h]
+    G1 --> DR[Daño renal temprano]
+    G2 --> DR
+    H1[Proteinuria significativa]
+    H2[Creatinina elevada]
+    H1 --> IR[Insuficiencia renal]
+    H2 --> IR
+    I1[Diabetes]
+    I2[Creatinina elevada]
+    I1 --> NFD[Nefropatía diabética]
+    I2 --> NFD
+  end
+  subgraph ENDO[Óseo / Endocrino]
+    J1[Vitamina D baja]
+    J2[PTH elevada]
+    J3[Calcemia baja]
+    J1 --> OSEO[Osteopenia / Hiperparatiroidismo]
+    J2 --> OSEO
+    J3 --> OSEO
+    K1[TSH elevada]
+    K2[T4 baja]
+    K1 --> HIPO[Hipotiroidismo]
+    K2 --> HIPO
+  end
+  subgraph INF[Infeccioso / Otros]
+    L1[Serología HIV+]
+    L2[Serología HCV+]
+    L3[Anemia en hemograma]
+    L1 --> INFHEM[Compromiso infeccioso-hematológico]
+    L2 --> INFHEM
+    L3 --> INFHEM
+    M1[Serología Chagas+]
+    M2[ECG con alteraciones]
+    M1 --> CHG[Miocardiopatía chagásica]
+    M2 --> CHG
+  end
